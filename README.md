@@ -10,10 +10,7 @@ The Colab notebook (`Final_Project_MeganBagley_Fa26.ipynb`) runs all of the mode
 | --- | --- | --- |
 | `/` | Every resort's sentiment by topic, grouped by state | LDA topics + VADER (Units 2-3) |
 | `/resorts/[slug]` | Topic bars, Gemini summary, praise and complaint quotes, similar resorts | NER credit, VADER + GoEmotions agreement, embeddings, Gemini |
-| `/compare` | Up to 3 resorts side by side (shareable link) | The Unit 3 heatmap |
 | `/search` | Search sentences by meaning, filter by resort, sentiment, topic | Sentence embeddings + pgvector |
-| `/ask` | Answers built only from retrieved Reddit sentences, with citations | Embeddings retrieval + Gemini (QA unit) |
-| `/about` | Pipeline and limitations | |
 
 Search runs the same embedding model in the visitor's browser (`Xenova/paraphrase-MiniLM-L6-v2`, the browser copy of `paraphrase-MiniLM-L6-v2`), so query embeddings match the ones the notebook stored.
 
@@ -38,7 +35,7 @@ Search runs the same embedding model in the visitor's browser (`Xenova/paraphras
 ### 3. Run the site locally
 
 ```bash
-cp .env.example .env.local   # then fill in the URL, anon key, and Gemini key
+cp .env.example .env.local   # then fill in the URL and publishable key
 npm install
 npm run dev                  # http://localhost:3000
 ```
@@ -47,7 +44,7 @@ npm run dev                  # http://localhost:3000
 
 1. Push this folder to a GitHub repo.
 2. In Vercel, **Add New > Project** and import the repo.
-3. Under **Environment Variables**, add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `GEMINI_API_KEY`.
+3. Under **Environment Variables**, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (as Config, not Secret).
 4. Deploy.
 
 Pages re-read Supabase at most once an hour. After re-running the notebook, redeploy in Vercel to see the new data right away.
@@ -58,12 +55,8 @@ Pages re-read Supabase at most once an hour. After re-running the notebook, rede
 app/
   page.js                 home: resort board
   resorts/[slug]/page.js  one page per resort
-  compare/page.js         side-by-side heatmap
   search/                 semantic search (page + browser component)
-  ask/                    Gemini question answering (page + browser component)
-  about/page.js           how it works and limitations
   api/search/route.js     calls match_sentences in Supabase
-  api/ask/route.js        retrieves sentences, then asks Gemini (key stays on the server)
 components/               shared pieces (score chips, topic bars, quotes, filters)
 lib/
   data.js                 every Supabase read
@@ -75,5 +68,4 @@ supabase/schema.sql       tables, views, search function, read-only policies
 ## Notes
 
 - The anon key is safe in the browser: the policies in `schema.sql` only allow reading.
-- The Gemini key is only used in `app/api/ask/route.js`, on the server. Without it, the Ask page still lists the closest sentences.
 - Averages from fewer than 3 sentences are hidden, the same rule as the Unit 3 heatmap.

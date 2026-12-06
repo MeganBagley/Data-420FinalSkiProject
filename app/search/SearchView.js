@@ -1,15 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { embed } from '@/lib/embed';
 import Filters from '@/components/Filters';
 import ResultItem from '@/components/ResultItem';
 
 const EXAMPLES = ['cheap parking', 'long lift lines', 'deep powder days', 'employee housing', 'good for beginners'];
 
-export default function SearchView({ resorts }) {
-  const [query, setQuery] = useState('');
-  const [filters, setFilters] = useState({ resort: '', sentiment: '', topic: '' });
+export default function SearchView({ resorts, initialQuery = '', initialResort = '' }) {
+  const [query, setQuery] = useState(initialQuery);
+  const [filters, setFilters] = useState({ resort: initialResort, sentiment: '', topic: '' });
   const [status, setStatus] = useState({ text: '', error: false });
   const [results, setResults] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -39,6 +39,12 @@ export default function SearchView({ resorts }) {
       setBusy(false);
     }
   }
+
+  // run the search right away when the page was opened from the home page search box
+  useEffect(() => {
+    if (initialQuery) run(initialQuery);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <section>

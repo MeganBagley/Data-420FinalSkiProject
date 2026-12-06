@@ -5,10 +5,7 @@ import { usePathname } from 'next/navigation';
 
 const LINKS = [
   { href: '/', label: 'Resorts' },
-  { href: '/compare', label: 'Compare' },
   { href: '/search', label: 'Search' },
-  { href: '/ask', label: 'Ask' },
-  { href: '/about', label: 'How it works' },
 ];
 
 export default function NavLinks() {
