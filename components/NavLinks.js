@@ -10,7 +10,7 @@ const LINKS = [
 
 export default function NavLinks() {
   const path = usePathname();
-  const isCurrent = (href) => (href === '/' ? path === '/' || path.startsWith('/resorts') : path.startsWith(href));
+  const isCurrent = (href) => (href === '/' ? path === '/' : path.startsWith(href));
   return (
     <nav className="nav" aria-label="Main">
       {LINKS.map((l) => (

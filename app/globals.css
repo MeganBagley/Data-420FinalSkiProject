@@ -99,7 +99,16 @@ section + section { margin-top: 64px; }
 .hero-band .lead { margin-bottom: 12px; }
 .intro { max-width: 68ch; font-size: 15px; line-height: 1.7; color: var(--slate); margin-bottom: 22px; }
 .home-search { max-width: 640px; }
-.resort-table td.overall { background: var(--sky-soft); }
+.state-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.state-filter button {
+  font: inherit; font-size: 14px; font-weight: 700; padding: 6px 16px; border-radius: 999px;
+  border: none; background: var(--sky); color: var(--ink); cursor: pointer;
+}
+.state-filter button:hover { outline: 2px solid var(--navy); outline-offset: 1px; }
+.state-filter button[aria-pressed='true'] { background: var(--navy); color: var(--white); }
+.state-filter .count { font-weight: 500; opacity: 0.75; margin-left: 2px; }
+.resort-table td.overall { padding-left: 10px; }
+.resort-table td.overall .chip { box-shadow: inset 0 0 0 2px var(--navy); }
 .resort-table th:nth-last-child(2) { background: var(--navy-dark); }
 .button-link {
   display: inline-block; margin-top: 14px; padding: 11px 26px; border-radius: 999px;
@@ -119,9 +128,9 @@ section + section { margin-top: 64px; }
 }
 .resort-table th:first-child { text-align: left; padding-left: 22px; }
 .resort-table th:last-child, .resort-table td.posts { text-align: right; padding-right: 22px; }
-.resort-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.resort-table td { padding: 3px 3px; border-bottom: none; }
 .resort-table td:first-child { padding-left: 22px; }
-.resort-table tbody tr:not(.state-row):hover { background: var(--sky-soft); }
+.resort-table tbody tr:not(.state-row):hover td:first-child { background: var(--sky-soft); }
 .resort-table .state-row td { padding-top: 14px; padding-bottom: 6px; border-bottom: none; }
 .state-pill {
   display: inline-block; background: var(--sky); border-radius: 999px; padding: 2px 16px;
@@ -132,19 +141,40 @@ section + section { margin-top: 64px; }
   color: var(--navy); text-decoration: none;
 }
 .resort-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* resort names open an info card on hover or tap */
+.resort-name { position: relative; display: inline; }
+.resort-name > button {
+  font: inherit; color: inherit; text-transform: inherit; background: none; border: none; padding: 0; margin: 0;
+  cursor: help; text-decoration: underline dotted var(--sky) 2px; text-underline-offset: 4px;
+}
+.resort-name > button:hover { text-decoration-color: var(--navy); }
+.resort-name > button.resort-link {
+  font-family: var(--display); font-size: 21px; font-weight: 700; text-transform: uppercase; color: var(--navy);
+}
+.resort-pop {
+  position: fixed; z-index: 50; display: block; background: var(--white); color: var(--ink);
+  border: 2px solid var(--navy); border-radius: 18px; padding: 16px 18px;
+  box-shadow: 0 10px 28px rgba(17, 28, 43, 0.18); text-align: left; text-transform: none;
+  font-family: var(--body); font-weight: 500; font-size: 14px; line-height: 1.55; white-space: normal;
+}
+.resort-pop > span { display: block; }
+.resort-pop-name { font-family: var(--display); font-weight: 800; font-size: 22px; text-transform: uppercase; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+.resort-pop-meta { color: var(--slate); font-weight: 600; font-size: 13px; margin-bottom: 8px; }
+.resort-pop-note { color: var(--slate); font-size: 12px; margin-top: 8px; }
 .resort-table td.cell { text-align: center; }
 .resort-table td.posts { color: var(--slate); font-weight: 600; font-variant-numeric: tabular-nums; }
 .table-note { margin-top: 14px; }
 
 .chip {
-  display: inline-block; min-width: 64px; padding: 4px 10px; border-radius: 999px;
-  text-align: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; justify-content: center; width: 100%; min-width: 72px; height: 44px;
+  border-radius: 6px; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
 }
 .chip.empty { background: transparent; border: 1.5px dashed var(--line); color: var(--slate); font-weight: 500; }
 
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 14px; font-weight: 600; color: var(--slate); margin-bottom: 16px; }
 .legend-scale { display: inline-flex; align-items: center; gap: 8px; }
-.legend-bar { width: 150px; height: 12px; border-radius: 999px; background: linear-gradient(90deg, var(--neg), #f1f5f9, var(--pos)); }
+.legend-bar { width: 150px; height: 14px; border-radius: 3px; background: linear-gradient(90deg, rgb(214,78,24), rgb(246,248,250), rgb(16,56,102)); }
 
 /* resort page */
 .crumb {
@@ -193,12 +223,36 @@ button.primary:disabled { opacity: 0.55; cursor: wait; }
 
 .results { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .results li { background: var(--sky-soft); border-radius: 22px; padding: 16px 22px; font-weight: 500; }
+.result-resorts {
+  font-family: var(--display); font-size: 26px; font-weight: 800; line-height: 1.05;
+  text-transform: uppercase; color: var(--navy); margin-bottom: 6px;
+}
+.result-resorts a { text-decoration: none; }
+.result-resorts a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.result-sep { color: var(--sky); }
 .results .tags { font-size: 13px; font-weight: 500; color: var(--slate); margin-top: 6px; }
-.results .tags a { color: var(--navy); font-weight: 700; }
+
+/* "Show more results" drop-down */
+.more-results { margin-top: 14px; }
+.more-results summary {
+  display: inline-block; cursor: pointer; list-style: none; font-weight: 700; font-size: 15px;
+  padding: 10px 24px; border-radius: 999px; background: var(--navy); color: var(--white); margin-bottom: 12px;
+}
+.more-results summary::-webkit-details-marker { display: none; }
+.more-results summary::after { content: ' ▾'; }
+.more-results[open] summary::after { content: ' ▴'; }
+.more-results summary:hover { background: var(--navy-dark); }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
 .dot.positive { background: var(--pos); }
 .dot.negative { background: var(--neg); }
 .dot.neutral { background: var(--slate); }
+
+/* Gemini overview above the search results */
+.overview { background: var(--sky); border-radius: 24px; padding: 22px 28px; margin: 8px 0 24px; max-width: 78ch; }
+.overview-title { font-size: 24px; margin-bottom: 8px; }
+.overview-title::after { display: none; }
+.overview p { font-weight: 500; }
+.overview p:last-child { margin-bottom: 0; }
 
 /* footer: the navy bar along the bottom of the slides */
 .site-footer { background: var(--navy); color: var(--white); padding: 26px 0 34px; font-size: 13px; }

@@ -9,8 +9,8 @@ The Colab notebook (`Final_Project_MeganBagley_Fa26.ipynb`) runs all of the mode
 | Page | What it shows | Method behind it |
 | --- | --- | --- |
 | `/` | Every resort's sentiment by topic, grouped by state | LDA topics + VADER (Units 2-3) |
-| `/resorts/[slug]` | Topic bars, Gemini summary, praise and complaint quotes, similar resorts | NER credit, VADER + GoEmotions agreement, embeddings, Gemini |
-| `/search` | Search sentences by meaning, filter by resort, sentiment, topic | Sentence embeddings + pgvector |
+| Hover over a resort name | State, post count, and Gemini summary | NER credit, embeddings, Gemini |
+| `/search` | Search sentences by meaning, filter by resort, sentiment, topic, with a Gemini overview | Sentence embeddings + pgvector + Gemini |
 
 Search runs the same embedding model in the visitor's browser (`Xenova/paraphrase-MiniLM-L6-v2`, the browser copy of `paraphrase-MiniLM-L6-v2`), so query embeddings match the ones the notebook stored.
 
@@ -54,7 +54,6 @@ Pages re-read Supabase at most once an hour. After re-running the notebook, rede
 ```
 app/
   page.js                 home: resort board
-  resorts/[slug]/page.js  one page per resort
   search/                 semantic search (page + browser component)
   api/search/route.js     calls match_sentences in Supabase
 components/               shared pieces (score chips, topic bars, quotes, filters)
