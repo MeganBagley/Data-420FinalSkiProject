@@ -20,6 +20,7 @@ create table if not exists sentences (
   sentence          text not null,
   post_resort       text,
   provider          text,          -- subreddit
+  post_url          text,          -- link to the original Reddit post
   post_date         date,
   topic_label       text,          -- LDA topic
   topic_prob        real,
@@ -68,6 +69,7 @@ from resort_sentences
 group by resort, topic_label;
 
 -- semantic search: the sentences closest in meaning to a query embedding
+drop function if exists match_sentences(vector, int, text, text, text);
 create or replace function match_sentences(
   query_embedding  vector(384),
   match_count      int  default 20,
@@ -84,6 +86,7 @@ returns table (
   vader_label text,
   provider    text,
   post_date   date,
+  post_url    text,
   similarity  real
 )
 language sql stable
@@ -96,6 +99,7 @@ as $$
          s.vader_label,
          s.provider,
          s.post_date,
+         s.post_url,
          (1 - (s.embedding <=> query_embedding))::real
   from sentences s
   where (filter_resort is null
@@ -122,3 +126,9 @@ create policy "public read" on resorts          for select to anon, authenticate
 create policy "public read" on sentences        for select to anon, authenticated using (true);
 create policy "public read" on sentence_resorts for select to anon, authenticated using (true);
 create policy "public read" on similar_resorts  for select to anon, authenticated using (true);
+
+-- let the API roles use the tables, views, and search function
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to service_role;
+grant select on all tables in schema public to anon, authenticated;
+grant execute on function match_sentences(vector, int, text, text, text) to anon, authenticated, service_role;

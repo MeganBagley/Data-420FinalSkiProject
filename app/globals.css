@@ -231,6 +231,11 @@ button.primary:disabled { opacity: 0.55; cursor: wait; }
 .result-resorts a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .result-sep { color: var(--sky); }
 .results .tags { font-size: 13px; font-weight: 500; color: var(--slate); margin-top: 6px; }
+.reddit-link {
+  display: inline-block; margin-left: 8px; padding: 2px 12px; border-radius: 999px;
+  background: var(--navy); color: var(--white); font-weight: 700; text-decoration: none;
+}
+.reddit-link:hover { background: var(--navy-dark); }
 
 /* "Show more results" drop-down */
 .more-results { margin-top: 14px; }
