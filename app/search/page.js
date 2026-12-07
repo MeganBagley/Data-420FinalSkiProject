@@ -2,7 +2,7 @@ import { getResorts } from '@/lib/data';
 import SearchView from './SearchView';
 import PageHero from '@/components/PageHero';
 
-export const metadata = { title: 'Search what skiers said' };
+export const metadata = { title: 'Ask where to ski' };
 
 // ?q= comes from the home page search box, ?resort= from a resort page
 export default async function SearchPage({ searchParams }) {
@@ -11,9 +11,10 @@ export default async function SearchPage({ searchParams }) {
   const knownResort = resorts.some((r) => r.name === resort) ? resort : '';
   return (
     <>
-      <PageHero title="Search what skiers said">
+      <PageHero title="Ask where to ski">
         <p className="lead">
-          Search by meaning, not exact words, so "cheap parking" also finds posts about lots filling up or costing too much. The sentences that matched are highlighted.
+          Ask a question and get advice on where to go, the resorts skiers mention for it, and the Reddit posts behind it.
+          Search works by meaning, not exact words, so "cheap parking" also finds posts about lots filling up.
         </p>
       </PageHero>
       <SearchView resorts={resorts} initialQuery={q.slice(0, 200)} initialResort={knownResort} />

@@ -5,15 +5,8 @@ import ResortName from './ResortName';
 import { TOPICS } from '@/lib/topics';
 import { stateName } from '@/lib/states';
 import ScoreChip from './ScoreChip';
+import { overallScore as overall } from '@/lib/format';
 
-// one score per resort: the average over all of its topic sentences
-// (each topic's average weighted by how many sentences it has)
-function overall(resortScores) {
-  const cells = Object.values(resortScores ?? {});
-  const n = cells.reduce((sum, c) => sum + c.n, 0);
-  if (n === 0) return null;
-  return { avg: cells.reduce((sum, c) => sum + c.avg * c.n, 0) / n, n };
-}
 
 // the resort table, with state filter pills above it
 export default function ResortTable({ resorts, scores }) {

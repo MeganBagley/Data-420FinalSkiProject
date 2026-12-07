@@ -1,7 +1,7 @@
 /* Ski Resort Sentiment Explorer
    styled after my final presentation: white pages, navy and sky-blue pills,
    the slide swoosh, heavy condensed uppercase headings
-   sentiment colors: navy blue = positive, sunset orange = negative */
+   sentiment colors: royal blue = positive, royal red = negative */
 
 :root {
   --white: #ffffff;
@@ -12,8 +12,8 @@
   --ink: #111c2b;
   --slate: #4f6074;
   --line: #d6e6f0;
-  --pos: #1b4d82;
-  --neg: #e0612c;
+  --pos: #163abe;
+  --neg: #b21228;
   --focus: #e0612c;
 
   --display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
@@ -98,7 +98,6 @@ section + section { margin-top: 64px; }
 .lead { font-size: 18px; line-height: 1.55; max-width: 52ch; font-weight: 500; }
 .hero-band .lead { margin-bottom: 12px; }
 .intro { max-width: 68ch; font-size: 15px; line-height: 1.7; color: var(--slate); margin-bottom: 22px; }
-.home-search { max-width: 640px; }
 .state-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .state-filter button {
   font: inherit; font-size: 14px; font-weight: 700; padding: 6px 16px; border-radius: 999px;
@@ -174,7 +173,7 @@ section + section { margin-top: 64px; }
 
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 14px; font-weight: 600; color: var(--slate); margin-bottom: 16px; }
 .legend-scale { display: inline-flex; align-items: center; gap: 8px; }
-.legend-bar { width: 150px; height: 14px; border-radius: 3px; background: linear-gradient(90deg, rgb(214,78,24), rgb(246,248,250), rgb(16,56,102)); }
+.legend-bar { width: 150px; height: 14px; border-radius: 3px; background: linear-gradient(90deg, rgb(178,18,40), rgb(248,249,252), rgb(22,58,190)); }
 
 /* resort page */
 .crumb {
@@ -288,3 +287,24 @@ button.primary:disabled { opacity: 0.55; cursor: wait; }
 .ranking-name { font-family: var(--display); font-size: 22px; font-weight: 800; line-height: 1.05; text-transform: uppercase; color: var(--navy); }
 .ranking-quote { margin: 4px 0 0; font-weight: 500; color: var(--slate); }
 @media (max-width: 560px) { .ranking-list li { grid-template-columns: 60px 1fr; gap: 12px; } }
+
+/* home page: example questions that open the Search page */
+.intro-meta { font-size: 14px; font-weight: 600; color: var(--navy); margin: -10px 0 22px; }
+.intro-ask { font-weight: 700; color: var(--navy); margin: 0 0 10px; }
+.question-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.question-links a {
+  display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--sky);
+  color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.question-links a:hover { background: var(--navy); color: var(--white); }
+
+/* "What stands out": the heatmap's results in plain sentences, above the table */
+.findings { border-left: 6px solid var(--navy); padding: 4px 0 4px 20px; margin: 18px 0 26px; max-width: 78ch; }
+.findings-title { font-family: var(--display); font-size: 22px; font-weight: 800; text-transform: uppercase; color: var(--navy); margin: 0 0 8px; }
+.findings-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.findings-list li { font-size: 17px; font-weight: 500; line-height: 1.6; }
+.findings-list .resort-name > button { font-weight: 800; }
+.finding-score {
+  display: inline-block; padding: 1px 9px; border-radius: 5px; font-size: 14px; font-weight: 700;
+  font-variant-numeric: tabular-nums; vertical-align: 1px; margin-left: 2px;
+}

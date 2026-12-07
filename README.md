@@ -60,6 +60,7 @@ components/               shared pieces (score chips, resort table, hover cards,
 lib/
   data.js                 every Supabase read
   embed.js                query embeddings in the browser
+  findings.js             the "What stands out" sentences above the heatmap
   rank.js                 ranks resorts for a search (weighted VADER of the matching sentences)
   topics.js               the 4 LDA topics on the heatmap (5-topic model, Topic 1 dropped)
 supabase/schema.sql       tables, views, search function, read-only policies
