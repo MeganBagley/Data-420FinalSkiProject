@@ -36,7 +36,7 @@ export default function SearchView({ resorts, initialQuery = '', initialResort =
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setResults(data.results);
-      setStatus({ text: `${data.results.length} sentences closest in meaning to "${q}"`, error: false });
+      setStatus({ text: `${data.results.length} posts closest in meaning to "${q}"`, error: false });
     } catch (err) {
       setStatus({ text: `Search didn't work: ${err.message}. Check your connection and try again.`, error: true });
     } finally {
@@ -92,7 +92,7 @@ export default function SearchView({ resorts, initialQuery = '', initialResort =
           {overview.loading && <p className="muted">Writing an overview of these sentences…</p>}
           {overview.text && <p>{overview.text}</p>}
           {overview.error && <p className="muted small">{overview.error}</p>}
-          <p className="muted small">Written by Gemini from the Reddit sentences below. Check the quotes before relying on it.</p>
+          <p className="muted small">Written by Gemini from the matching Reddit sentences. Check the posts below before relying on it.</p>
         </div>
       )}
 

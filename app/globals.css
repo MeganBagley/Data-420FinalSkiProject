@@ -230,6 +230,13 @@ button.primary:disabled { opacity: 0.55; cursor: wait; }
 .result-resorts a { text-decoration: none; }
 .result-resorts a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .result-sep { color: var(--sky); }
+.result-text { white-space: pre-line; }
+.result-text.clamped { max-height: 9.6em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+.result-text mark { background: var(--sky); color: var(--ink); border-radius: 4px; padding: 0 2px; font-weight: 600; }
+.read-more {
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--navy); background: none; border: none;
+  padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
 .results .tags { font-size: 13px; font-weight: 500; color: var(--slate); margin-top: 6px; }
 .reddit-link {
   display: inline-block; margin-left: 8px; padding: 2px 12px; border-radius: 999px;

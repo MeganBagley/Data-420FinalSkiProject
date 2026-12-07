@@ -1,10 +1,42 @@
+'use client';
+
+import { useState } from 'react';
 import { monthYear, plain, tone } from '@/lib/format';
 import ResortName from './ResortName';
 
-// one search result: the resort name(s) big on top, then the Reddit sentence, then its details
+const PREVIEW_CHARS = 600;
+
+// split the post into pieces, marking the sentences that matched the search
+function highlight(text, matches) {
+  const found = matches
+    .map((m) => plain(m))
+    .filter((m) => m.length > 15)
+    .map((m) => ({ m, at: text.indexOf(m) }))
+    .filter((f) => f.at >= 0)
+    .sort((a, b) => a.at - b.at);
+
+  const pieces = [];
+  let last = 0;
+  for (const { m, at } of found) {
+    if (at < last) continue;   // skip overlapping matches
+    pieces.push({ text: text.slice(last, at), hit: false });
+    pieces.push({ text: m, hit: true });
+    last = at + m.length;
+  }
+  pieces.push({ text: text.slice(last), hit: false });
+  return pieces;
+}
+
+// one search result: the resort name(s) big on top, then the whole Reddit post
 export default function ResultItem({ item, id, resortInfo = {} }) {
+  const [open, setOpen] = useState(false);
   const t = tone(item.compound);
   const link = typeof item.post_url === 'string' && item.post_url.startsWith('https://www.reddit.com/') ? item.post_url : null;
+
+  const text = plain(item.text ?? '');
+  const long = text.length > PREVIEW_CHARS;
+  const pieces = highlight(text, item.matches ?? []);
+
   return (
     <li id={id}>
       <div className="result-resorts">
@@ -15,10 +47,19 @@ export default function ResultItem({ item, id, resortInfo = {} }) {
           </span>
         ))}
       </div>
-      <div className="result-text">{plain(item.sentence)}</div>
+
+      <div className={`result-text ${long && !open ? 'clamped' : ''}`}>
+        {pieces.map((p, i) => (p.hit ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>))}
+      </div>
+      {long && (
+        <button type="button" className="read-more" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? 'Show less ▴' : 'Read the full post ▾'}
+        </button>
+      )}
+
       <div className="tags">
         <span className={`dot ${t}`} aria-hidden="true" />
-        {t[0].toUpperCase() + t.slice(1)}. {item.topic_label}. {item.provider}, {monthYear(item.post_date)}
+        Best match: {t}. {item.topic_label}. {item.provider}, {monthYear(item.post_date)}
         {link && (
           <>
             {' '}

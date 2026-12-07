@@ -13,6 +13,16 @@ create table if not exists resorts (
   summary text
 );
 
+-- one row per Reddit post, with its full text (shown in search results)
+create table if not exists posts (
+  id        bigint primary key,
+  resort    text,
+  text      text not null,
+  provider  text,
+  post_date date,
+  post_url  text
+);
+
 -- one row per unique sentence, with its topic, sentiment, and embedding
 create table if not exists sentences (
   id                bigint primary key,
@@ -79,6 +89,7 @@ create or replace function match_sentences(
 )
 returns table (
   id          bigint,
+  post_id     bigint,
   sentence    text,
   resorts     text[],
   topic_label text,
@@ -92,6 +103,7 @@ returns table (
 language sql stable
 as $$
   select s.id,
+         s.post_id,
          s.sentence,
          array(select sr.resort from sentence_resorts sr where sr.sentence_id = s.id order by sr.resort),
          s.topic_label,
@@ -113,16 +125,19 @@ $$;
 
 -- the website can read everything but change nothing
 alter table resorts          enable row level security;
+alter table posts            enable row level security;
 alter table sentences        enable row level security;
 alter table sentence_resorts enable row level security;
 alter table similar_resorts  enable row level security;
 
 drop policy if exists "public read" on resorts;
+drop policy if exists "public read" on posts;
 drop policy if exists "public read" on sentences;
 drop policy if exists "public read" on sentence_resorts;
 drop policy if exists "public read" on similar_resorts;
 
 create policy "public read" on resorts          for select to anon, authenticated using (true);
+create policy "public read" on posts            for select to anon, authenticated using (true);
 create policy "public read" on sentences        for select to anon, authenticated using (true);
 create policy "public read" on sentence_resorts for select to anon, authenticated using (true);
 create policy "public read" on similar_resorts  for select to anon, authenticated using (true);

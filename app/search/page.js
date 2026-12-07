@@ -13,7 +13,7 @@ export default async function SearchPage({ searchParams }) {
     <>
       <PageHero title="Search what skiers said">
         <p className="lead">
-          Search by meaning, not exact words, so "cheap parking" also finds sentences about lots filling up or costing too much.
+          Search by meaning, not exact words, so "cheap parking" also finds posts about lots filling up or costing too much. The sentences that matched are highlighted.
         </p>
       </PageHero>
       <SearchView resorts={resorts} initialQuery={q.slice(0, 200)} initialResort={knownResort} />
