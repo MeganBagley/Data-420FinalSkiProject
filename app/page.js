@@ -3,7 +3,7 @@ import ResortTable from '@/components/ResortTable';
 import PageHero from '@/components/PageHero';
 import HomeSearch from '@/components/HomeSearch';
 
-export const revalidate = 3600; // re-read Supabase at most once an hour
+export const revalidate = 600; // re-read Supabase at most every 10 minutes
 
 export default async function Home() {
   const [resorts, scores] = await Promise.all([getResorts(), getTopicScores()]);

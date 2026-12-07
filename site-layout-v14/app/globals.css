@@ -1,0 +1,290 @@
+/* Ski Resort Sentiment Explorer
+   styled after my final presentation: white pages, navy and sky-blue pills,
+   the slide swoosh, heavy condensed uppercase headings
+   sentiment colors: navy blue = positive, sunset orange = negative */
+
+:root {
+  --white: #ffffff;
+  --navy: #1b4d82;
+  --navy-dark: #133a63;
+  --sky: #a0e4fd;
+  --sky-soft: #dcf5fe;
+  --ink: #111c2b;
+  --slate: #4f6074;
+  --line: #d6e6f0;
+  --pos: #1b4d82;
+  --neg: #e0612c;
+  --focus: #e0612c;
+
+  --display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 { font-family: var(--display); color: var(--navy); line-height: 0.95; margin: 0; }
+h1 { font-size: clamp(44px, 7vw, 84px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.005em; }
+h2 { font-size: 36px; font-weight: 800; text-transform: uppercase; margin-bottom: 16px; }
+h3 { font-size: 24px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
+p { margin: 0 0 14px; }
+
+/* the row of sky-blue dots after section headings, as on the slides */
+h2::after {
+  content: ''; display: inline-block; width: 92px; height: 14px; margin-left: 14px; vertical-align: 6px;
+  background: radial-gradient(circle, var(--sky) 6px, transparent 6.5px) 0 0 / 19px 14px repeat-x;
+}
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.measure { max-width: 68ch; }
+.muted { color: var(--slate); }
+.small { font-size: 14px; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* header */
+.site-header { background: var(--white); border-bottom: 1px solid var(--line); }
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 24px; padding-top: 14px; padding-bottom: 14px;
+}
+.wordmark {
+  display: inline-flex; align-items: center; gap: 10px; color: var(--navy);
+  font-family: var(--display); font-weight: 800; font-size: 22px; text-transform: uppercase; text-decoration: none;
+}
+.nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav a {
+  text-decoration: none; font-weight: 700; font-size: 15px;
+  padding: 7px 20px; border-radius: 999px; background: var(--sky); color: var(--ink);
+}
+.nav a:hover { background: var(--navy); color: var(--white); }
+.nav a[aria-current='page'] { background: var(--navy); color: var(--white); }
+
+main { padding: 0 0 72px; }
+section + section { margin-top: 64px; }
+
+/* page header: full width even inside .wrap, with the slide swoosh along the bottom */
+.hero-band {
+  position: relative;
+  margin: 0 calc(50% - 50vw) 48px;
+  padding: 56px calc(50vw - 50%) 120px;
+  overflow: hidden;
+  background: var(--white);
+}
+.hero-inner { position: relative; z-index: 1; max-width: 760px; }
+.hero-band h1 { font-size: clamp(38px, 5vw, 60px); margin-bottom: 12px; }
+.swoosh { position: absolute; left: 0; bottom: -1px; width: 100%; height: 80px; }
+.swoosh-navy { fill: var(--navy); }
+.swoosh-light { fill: var(--sky); }
+
+.lead { font-size: 18px; line-height: 1.55; max-width: 52ch; font-weight: 500; }
+.hero-band .lead { margin-bottom: 12px; }
+.intro { max-width: 68ch; font-size: 15px; line-height: 1.7; color: var(--slate); margin-bottom: 22px; }
+.home-search { max-width: 640px; }
+.state-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.state-filter button {
+  font: inherit; font-size: 14px; font-weight: 700; padding: 6px 16px; border-radius: 999px;
+  border: none; background: var(--sky); color: var(--ink); cursor: pointer;
+}
+.state-filter button:hover { outline: 2px solid var(--navy); outline-offset: 1px; }
+.state-filter button[aria-pressed='true'] { background: var(--navy); color: var(--white); }
+.state-filter .count { font-weight: 500; opacity: 0.75; margin-left: 2px; }
+.resort-table td.overall { padding-left: 10px; }
+.resort-table td.overall .chip { box-shadow: inset 0 0 0 2px var(--navy); }
+.resort-table th:nth-last-child(2) { background: var(--navy-dark); }
+.button-link {
+  display: inline-block; margin-top: 14px; padding: 11px 26px; border-radius: 999px;
+  background: var(--navy); color: var(--white); font-weight: 700; text-decoration: none;
+}
+.button-link:hover { background: var(--navy-dark); }
+
+/* sky-blue rounded panel, like the text boxes on the slides */
+.panel { background: var(--sky-soft); border-radius: 28px; padding: 26px 30px; }
+
+/* home: resort table */
+.resort-table-wrap { border-radius: 24px; overflow-x: auto; border: 2px solid var(--navy); }
+.resort-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+.resort-table th {
+  font-family: var(--display); font-weight: 700; font-size: 17px; text-transform: uppercase;
+  color: var(--white); background: var(--navy); text-align: center; padding: 14px 10px;
+}
+.resort-table th:first-child { text-align: left; padding-left: 22px; }
+.resort-table th:last-child, .resort-table td.posts { text-align: right; padding-right: 22px; }
+.resort-table td { padding: 3px 3px; border-bottom: none; }
+.resort-table td:first-child { padding-left: 22px; }
+.resort-table tbody tr:not(.state-row):hover td:first-child { background: var(--sky-soft); }
+.resort-table .state-row td { padding-top: 14px; padding-bottom: 6px; border-bottom: none; }
+.state-pill {
+  display: inline-block; background: var(--sky); border-radius: 999px; padding: 2px 16px;
+  font-weight: 700; font-size: 13px; color: var(--ink);
+}
+.resort-link {
+  font-family: var(--display); font-size: 21px; font-weight: 700; text-transform: uppercase;
+  color: var(--navy); text-decoration: none;
+}
+.resort-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* resort names open an info card on hover or tap */
+.resort-name { position: relative; display: inline; }
+.resort-name > button {
+  font: inherit; color: inherit; text-transform: inherit; background: none; border: none; padding: 0; margin: 0;
+  cursor: help; text-decoration: underline dotted var(--sky) 2px; text-underline-offset: 4px;
+}
+.resort-name > button:hover { text-decoration-color: var(--navy); }
+.resort-name > button.resort-link {
+  font-family: var(--display); font-size: 21px; font-weight: 700; text-transform: uppercase; color: var(--navy);
+}
+.resort-pop {
+  position: fixed; z-index: 50; display: block; background: var(--white); color: var(--ink);
+  border: 2px solid var(--navy); border-radius: 18px; padding: 16px 18px;
+  box-shadow: 0 10px 28px rgba(17, 28, 43, 0.18); text-align: left; text-transform: none;
+  font-family: var(--body); font-weight: 500; font-size: 14px; line-height: 1.55; white-space: normal;
+}
+.resort-pop > span { display: block; }
+.resort-pop-name { font-family: var(--display); font-weight: 800; font-size: 22px; text-transform: uppercase; color: var(--navy); line-height: 1; margin-bottom: 4px; }
+.resort-pop-meta { color: var(--slate); font-weight: 600; font-size: 13px; margin-bottom: 8px; }
+.resort-pop-note { color: var(--slate); font-size: 12px; margin-top: 8px; }
+.resort-table td.cell { text-align: center; }
+.resort-table td.posts { color: var(--slate); font-weight: 600; font-variant-numeric: tabular-nums; }
+.table-note { margin-top: 14px; }
+
+.chip {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-width: 72px; height: 44px;
+  border-radius: 6px; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.chip.empty { background: transparent; border: 1.5px dashed var(--line); color: var(--slate); font-weight: 500; }
+
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 14px; font-weight: 600; color: var(--slate); margin-bottom: 16px; }
+.legend-scale { display: inline-flex; align-items: center; gap: 8px; }
+.legend-bar { width: 150px; height: 14px; border-radius: 3px; background: linear-gradient(90deg, rgb(214,78,24), rgb(246,248,250), rgb(16,56,102)); }
+
+/* resort page */
+.crumb {
+  display: inline-block; margin-bottom: 18px; font-weight: 700; font-size: 14px; text-decoration: none;
+  background: var(--sky); border-radius: 999px; padding: 4px 16px;
+}
+.crumb:hover { background: var(--navy); color: var(--white); }
+.resort-meta { color: var(--slate); font-weight: 600; margin-bottom: 14px; }
+
+.summary {
+  background: var(--sky); border-radius: 28px; padding: 26px 32px;
+  font-size: 18px; font-weight: 600; line-height: 1.6; max-width: 70ch; margin-bottom: 10px;
+}
+
+.empty-note { color: var(--slate); font-style: italic; }
+
+/* search */
+.query-form { display: grid; gap: 14px; margin-bottom: 18px; }
+.query-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.query-row input[type='search'] {
+  flex: 1 1 280px; font: inherit; font-size: 18px; font-weight: 500; padding: 13px 22px;
+  border: 2px solid var(--sky); border-radius: 999px; background: var(--white); color: var(--ink);
+}
+.query-row input:focus { border-color: var(--navy); outline: none; }
+button.primary {
+  font: inherit; font-weight: 700; padding: 13px 30px; border-radius: 999px;
+  border: none; background: var(--navy); color: var(--white); cursor: pointer;
+}
+button.primary:hover { background: var(--navy-dark); }
+button.primary:disabled { opacity: 0.55; cursor: wait; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.filters label { display: grid; gap: 2px; font-size: 13px; font-weight: 600; color: var(--slate); }
+.filters select {
+  font: inherit; font-size: 15px; padding: 7px 12px; border-radius: 999px;
+  border: 2px solid var(--sky); background: var(--white); color: var(--ink);
+}
+.examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+.examples button {
+  font: inherit; font-weight: 600; padding: 5px 16px; border-radius: 999px; border: none;
+  background: var(--sky); color: var(--ink); cursor: pointer;
+}
+.examples button:nth-of-type(even) { background: var(--navy); color: var(--white); }
+.examples button:hover { outline: 2px solid var(--navy); outline-offset: 1px; }
+.status { color: var(--slate); font-weight: 600; min-height: 1.5em; }
+.status.error { color: var(--neg); }
+
+.results { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.results li { background: var(--sky-soft); border-radius: 22px; padding: 16px 22px; font-weight: 500; }
+.result-resorts {
+  font-family: var(--display); font-size: 26px; font-weight: 800; line-height: 1.05;
+  text-transform: uppercase; color: var(--navy); margin-bottom: 6px;
+}
+.result-resorts a { text-decoration: none; }
+.result-resorts a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.result-sep { color: var(--sky); }
+.result-text { white-space: pre-line; }
+.result-text.clamped { max-height: 9.6em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+.result-text mark { background: var(--sky); color: var(--ink); border-radius: 4px; padding: 0 2px; font-weight: 600; }
+.read-more {
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--navy); background: none; border: none;
+  padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+.results .tags { font-size: 13px; font-weight: 500; color: var(--slate); margin-top: 6px; }
+.reddit-link {
+  display: inline-block; margin-left: 8px; padding: 2px 12px; border-radius: 999px;
+  background: var(--navy); color: var(--white); font-weight: 700; text-decoration: none;
+}
+.reddit-link:hover { background: var(--navy-dark); }
+
+/* "Show more results" drop-down */
+.more-results { margin-top: 14px; }
+.more-results summary {
+  display: inline-block; cursor: pointer; list-style: none; font-weight: 700; font-size: 15px;
+  padding: 10px 24px; border-radius: 999px; background: var(--navy); color: var(--white); margin-bottom: 12px;
+}
+.more-results summary::-webkit-details-marker { display: none; }
+.more-results summary::after { content: ' ▾'; }
+.more-results[open] summary::after { content: ' ▴'; }
+.more-results summary:hover { background: var(--navy-dark); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.dot.positive { background: var(--pos); }
+.dot.negative { background: var(--neg); }
+.dot.neutral { background: var(--slate); }
+
+/* Gemini overview above the search results */
+.overview { background: var(--sky); border-radius: 24px; padding: 22px 28px; margin: 8px 0 24px; max-width: 78ch; }
+.overview-title { font-size: 24px; margin-bottom: 8px; }
+.overview-title::after { display: none; }
+.overview p { font-weight: 500; }
+.overview p:last-child { margin-bottom: 0; }
+
+/* footer: the navy bar along the bottom of the slides */
+.site-footer { background: var(--navy); color: var(--white); padding: 26px 0 34px; font-size: 13px; }
+
+@media (max-width: 720px) {
+  .hero-band { padding-top: 40px; padding-bottom: 96px; margin-bottom: 36px; }
+  .swoosh { height: 60px; }
+  h2 { font-size: 30px; }
+  h2::after { display: none; }
+}
+
+/* ranked resorts for a search, between the Gemini advice and the posts */
+.ranking { margin: 0 0 28px; max-width: 78ch; }
+.ranking-title, .posts-title { font-size: 24px; margin-bottom: 4px; }
+.ranking-title::after, .posts-title::after { display: none; }
+.posts-title { margin-bottom: 12px; }
+.ranking-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.ranking-list li { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--sky-soft); }
+.ranking-list .chip { min-width: 0; width: 100%; }
+.ranking-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.ranking-name { font-family: var(--display); font-size: 22px; font-weight: 800; line-height: 1.05; text-transform: uppercase; color: var(--navy); }
+.ranking-quote { margin: 4px 0 0; font-weight: 500; color: var(--slate); }
+@media (max-width: 560px) { .ranking-list li { grid-template-columns: 60px 1fr; gap: 12px; } }
