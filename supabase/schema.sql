@@ -38,7 +38,7 @@ create table if not exists sentences (
   vader_label       text,          -- positive / neutral / negative
   emotion           text,          -- GoEmotions top emotion
   emotion_sentiment text,          -- GoEmotions grouped into positive / neutral / negative
-  embedding         vector(384)    -- paraphrase-MiniLM-L6-v2
+  embedding         vector(384)    -- multi-qa-MiniLM-L6-cos-v1
 );
 
 -- which resort(s) each sentence is credited to (from the NER step)

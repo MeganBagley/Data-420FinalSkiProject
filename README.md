@@ -12,7 +12,7 @@ The Colab notebook (`Final_Project_MeganBagley_Fa26.ipynb`) runs all of the mode
 | Hover over a resort name | State, post count, and Gemini summary | NER credit, embeddings, Gemini |
 | `/search` | Search posts by meaning, filter by resort, sentiment, topic, with a Gemini overview | Sentence embeddings + pgvector + Gemini |
 
-Search runs the same embedding model in the visitor's browser (`Xenova/paraphrase-MiniLM-L6-v2`, the browser copy of `paraphrase-MiniLM-L6-v2`), so query embeddings match the ones the notebook stored.
+Search runs the same embedding model in the visitor's browser (`Xenova/multi-qa-MiniLM-L6-cos-v1`, the browser copy of `multi-qa-MiniLM-L6-cos-v1`, a model trained for question-to-answer search), so query embeddings match the ones the notebook stored.
 
 ## Setup
 
