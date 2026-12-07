@@ -275,3 +275,16 @@ button.primary:disabled { opacity: 0.55; cursor: wait; }
   h2 { font-size: 30px; }
   h2::after { display: none; }
 }
+
+/* ranked resorts for a search, between the Gemini advice and the posts */
+.ranking { margin: 0 0 28px; max-width: 78ch; }
+.ranking-title, .posts-title { font-size: 24px; margin-bottom: 4px; }
+.ranking-title::after, .posts-title::after { display: none; }
+.posts-title { margin-bottom: 12px; }
+.ranking-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+.ranking-list li { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--sky-soft); }
+.ranking-list .chip { min-width: 0; width: 100%; }
+.ranking-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.ranking-name { font-family: var(--display); font-size: 22px; font-weight: 800; line-height: 1.05; text-transform: uppercase; color: var(--navy); }
+.ranking-quote { margin: 4px 0 0; font-weight: 500; color: var(--slate); }
+@media (max-width: 560px) { .ranking-list li { grid-template-columns: 60px 1fr; gap: 12px; } }

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { embed } from '@/lib/embed';
 import Filters from '@/components/Filters';
 import ResultItem from '@/components/ResultItem';
+import ResortRanking from '@/components/ResortRanking';
 
 const EXAMPLES = ['cheap parking', 'long lift lines', 'deep powder days', 'employee housing', 'good for beginners'];
 
@@ -12,6 +13,7 @@ export default function SearchView({ resorts, initialQuery = '', initialResort =
   const [filters, setFilters] = useState({ resort: initialResort, sentiment: '', topic: '' });
   const [status, setStatus] = useState({ text: '', error: false });
   const [results, setResults] = useState(null);
+  const [ranking, setRanking] = useState([]);
   const [busy, setBusy] = useState(false);
   const resortInfo = Object.fromEntries(resorts.map((r) => [r.name, r]));   // for the hover cards
   const [overview, setOverview] = useState({ text: '', loading: false, error: '' });
@@ -36,7 +38,13 @@ export default function SearchView({ resorts, initialQuery = '', initialResort =
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setResults(data.results);
-      setStatus({ text: `${data.results.length} posts closest in meaning to "${q}"`, error: false });
+      setRanking(data.ranking ?? []);
+      setStatus({
+        text: data.ranking?.length
+          ? `${data.ranking.length} resorts skiers mention for "${q}"`
+          : `${data.results.length} posts closest in meaning to "${q}"`,
+        error: false,
+      });
     } catch (err) {
       setStatus({ text: `Search didn't work: ${err.message}. Check your connection and try again.`, error: true });
     } finally {
@@ -88,19 +96,22 @@ export default function SearchView({ resorts, initialQuery = '', initialResort =
 
       {(overview.loading || overview.text || overview.error) && results && results.length > 0 && (
         <div className="overview" aria-live="polite">
-          <h2 className="overview-title">Gemini overview</h2>
-          {overview.loading && <p className="muted">Writing an overview of these sentences…</p>}
+          <h2 className="overview-title">Where to go</h2>
+          {overview.loading && <p className="muted">Gemini is reading what skiers said…</p>}
           {overview.text && <p>{overview.text}</p>}
           {overview.error && <p className="muted small">{overview.error}</p>}
-          <p className="muted small">Written by Gemini from the matching Reddit sentences. Check the posts below before relying on it.</p>
+          <p className="muted small">Written by Gemini from the Reddit quotes below. Check them before relying on it.</p>
         </div>
       )}
 
       {results && results.length === 0 && (
         <p className="empty-note">No sentences match those filters. Try "All resorts" or "Any" sentiment.</p>
       )}
+      {results && results.length > 0 && <ResortRanking ranking={ranking} resortInfo={resortInfo} />}
+
       {results && results.length > 0 && (
         <>
+          <h2 className="posts-title">The Reddit posts behind this</h2>
           {/* the 3 closest results, then the rest in a drop-down */}
           <ul className="results">
             {results.slice(0, 3).map((r) => <ResultItem key={r.id} item={r} resortInfo={resortInfo} />)}
