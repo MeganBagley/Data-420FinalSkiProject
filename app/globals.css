@@ -275,18 +275,9 @@ button.primary:disabled { opacity: 0.55; cursor: wait; }
   h2::after { display: none; }
 }
 
-/* ranked resorts for a search, between the Gemini advice and the posts */
-.ranking { margin: 0 0 28px; max-width: 78ch; }
-.ranking-title, .posts-title { font-size: 24px; margin-bottom: 4px; }
-.ranking-title::after, .posts-title::after { display: none; }
-.posts-title { margin-bottom: 12px; }
-.ranking-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
-.ranking-list li { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--sky-soft); }
-.ranking-list .chip { min-width: 0; width: 100%; }
-.ranking-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.ranking-name { font-family: var(--display); font-size: 22px; font-weight: 800; line-height: 1.05; text-transform: uppercase; color: var(--navy); }
-.ranking-quote { margin: 4px 0 0; font-weight: 500; color: var(--slate); }
-@media (max-width: 560px) { .ranking-list li { grid-template-columns: 60px 1fr; gap: 12px; } }
+/* heading above the search results */
+.posts-title { font-size: 24px; margin-bottom: 12px; }
+.posts-title::after { display: none; }
 
 /* home page: example questions that open the Search page */
 .intro-meta { font-size: 14px; font-weight: 600; color: var(--navy); margin: -10px 0 22px; }
@@ -307,4 +298,51 @@ button.primary:disabled { opacity: 0.55; cursor: wait; }
 .finding-score {
   display: inline-block; padding: 1px 9px; border-radius: 5px; font-size: 14px; font-weight: 700;
   font-variant-numeric: tabular-nums; vertical-align: 1px; margin-left: 2px;
+}
+
+/* phones (iPhone and similar) */
+.swipe-hint { display: none; }
+input, select, textarea { font-size: max(16px, 1em); }   /* 16px+ stops iPhone Safari zooming in on tap */
+button, a { -webkit-tap-highlight-color: rgba(27, 77, 130, 0.15); }
+input[type='search'] { -webkit-appearance: none; appearance: none; }
+
+@media (max-width: 640px) {
+  /* keep content clear of the notch and home bar */
+  .wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .site-footer { padding-bottom: calc(34px + env(safe-area-inset-bottom)); }
+
+  .site-header .wrap { padding-top: 10px; padding-bottom: 10px; }
+  .wordmark { font-size: 18px; }
+  .nav a { padding: 9px 20px; }   /* bigger tap target */
+
+  /* heatmap: resort names stay pinned on the left while the scores scroll sideways */
+  .swipe-hint { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin: 0 0 8px; }
+  .resort-table-wrap { border-radius: 16px; -webkit-overflow-scrolling: touch; }
+  .resort-table { min-width: 560px; }
+  .resort-table th { font-size: 14px; padding: 10px 6px; }
+  .resort-table th:first-child,
+  .resort-table td:first-child {
+    position: sticky; left: 0; z-index: 1; padding-left: 12px; min-width: 128px; max-width: 128px;
+  }
+  .resort-table th:first-child { background: var(--navy); }
+  .resort-table td:first-child { background: var(--white); text-align: left; box-shadow: 2px 0 0 var(--line); }
+  .resort-table .state-row td:first-child { position: static; max-width: none; box-shadow: none; background: transparent; }
+  .resort-table .state-row .state-pill { position: sticky; left: 12px; }
+  .resort-table td:first-child .resort-link,
+  .resort-table td:first-child .resort-name > button { font-size: 16px; text-align: left; line-height: 1.15; }
+  .resort-table th:last-child, .resort-table td.posts { padding-right: 12px; }
+  .chip { min-width: 54px; height: 38px; font-size: 13px; }
+
+  .legend { font-size: 13px; }
+  .legend-bar { width: 96px; }
+  .findings { padding-left: 14px; }
+  .findings-list li { font-size: 16px; }
+
+  /* search: full-width button under the box */
+  .query-row { flex-direction: column; align-items: stretch; }
+  .query-row input[type='search'] { flex: none; width: 100%; }
+  .query-row button { width: 100%; }
+  .overview { padding: 18px 20px; border-radius: 20px; }
+  .results li { padding: 14px 16px; border-radius: 18px; }
+  .result-resorts { font-size: 22px; }
 }

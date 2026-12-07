@@ -2,15 +2,13 @@ import { NextResponse } from 'next/server';
 import { getSupabase } from '@/lib/supabase';
 import { readFilters } from '@/lib/validate';
 import { canonicalTopic } from '@/lib/topics';
-import { rankResorts } from '@/lib/rank';
 
 const MAX_POSTS = 20;
 
-// POST { embedding, resort?, sentiment?, topic? } -> a ranking of resorts + the 20 posts with the closest sentences
+// POST { embedding } -> the 20 posts with the closest sentences
 // 1) find the sentences closest in meaning to the search
-// 2) rank the resorts those sentences are about (lib/rank.js)
-// 3) group the sentences by the Reddit post they came from (best match first)
-// 4) load those posts' full text
+// 2) group them by the Reddit post they came from (best match first)
+// 3) load those posts' full text
 export async function POST(request) {
   const body = await request.json().catch(() => null);
   const filters = readFilters(body);
@@ -29,8 +27,6 @@ export async function POST(request) {
   const rows = data
     .map((row) => ({ ...row, topic_label: canonicalTopic(row.topic_label) }))
     .filter((row) => !filters.topic || row.topic_label === filters.topic);
-
-  const ranking = rankResorts(rows);
 
   // group matching sentences by post, keeping the order of each post's best match
   const posts = new Map();
@@ -65,5 +61,5 @@ export async function POST(request) {
     post_url: p.post_url,
   }));
 
-  return NextResponse.json({ ranking, results });
+  return NextResponse.json({ results });
 }

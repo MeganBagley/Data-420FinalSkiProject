@@ -10,7 +10,7 @@ The Colab notebook (`Final_Project_MeganBagley_Fa26.ipynb`) runs all of the mode
 | --- | --- | --- |
 | `/` | Every resort's sentiment by topic, grouped by state | LDA topics + VADER (Units 2-3) |
 | Hover over a resort name | State, post count, and Gemini summary | NER credit, embeddings, Gemini |
-| `/search` | Search by meaning: Gemini's advice on where to go, the resorts ranked for that search, and the Reddit posts behind it | Sentence embeddings + pgvector + Gemini |
+| `/search` | Ask a question: Gemini advice on where to go, plus the Reddit posts behind it | Sentence embeddings + pgvector + Gemini |
 
 Search runs the same embedding model in the visitor's browser (`Xenova/multi-qa-MiniLM-L6-cos-v1`, the browser copy of `multi-qa-MiniLM-L6-cos-v1`, a model trained for question-to-answer search), so query embeddings match the ones the notebook stored.
 
@@ -56,7 +56,7 @@ app/
   page.js                 home: resort board
   search/                 semantic search (page + browser component)
   api/search/route.js     calls match_sentences in Supabase
-components/               shared pieces (score chips, resort table, hover cards, filters, results)
+components/               shared pieces (score chips, resort table, hover cards, results)
 lib/
   data.js                 every Supabase read
   embed.js                query embeddings in the browser

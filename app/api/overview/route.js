@@ -7,7 +7,7 @@ import { rankResorts } from '@/lib/rank';
 // same model as my QA with Gemini notebook
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
-// POST { query, embedding, resort?, sentiment?, topic? }
+// POST { query, embedding }
 // 1) find the Reddit sentences closest to the search (same search as the results list)
 // 2) rank the resorts they're about (lib/rank.js), with each resort's closest quotes
 // 3) have Gemini turn that evidence into advice on where to go, using only those quotes

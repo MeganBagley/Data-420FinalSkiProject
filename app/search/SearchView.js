@@ -2,18 +2,14 @@
 
 import { useEffect, useState } from 'react';
 import { embed } from '@/lib/embed';
-import Filters from '@/components/Filters';
 import ResultItem from '@/components/ResultItem';
-import ResortRanking from '@/components/ResortRanking';
 
 const EXAMPLES = ['cheap parking', 'long lift lines', 'deep powder days', 'employee housing', 'good for beginners'];
 
-export default function SearchView({ resorts, initialQuery = '', initialResort = '' }) {
+export default function SearchView({ resorts, initialQuery = '' }) {
   const [query, setQuery] = useState(initialQuery);
-  const [filters, setFilters] = useState({ resort: initialResort, sentiment: '', topic: '' });
   const [status, setStatus] = useState({ text: '', error: false });
   const [results, setResults] = useState(null);
-  const [ranking, setRanking] = useState([]);
   const [busy, setBusy] = useState(false);
   const resortInfo = Object.fromEntries(resorts.map((r) => [r.name, r]));   // for the hover cards
   const [overview, setOverview] = useState({ text: '', loading: false, error: '' });
@@ -33,18 +29,12 @@ export default function SearchView({ resorts, initialQuery = '', initialResort =
       const res = await fetch('/api/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ embedding, ...filters }),
+        body: JSON.stringify({ embedding }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setResults(data.results);
-      setRanking(data.ranking ?? []);
-      setStatus({
-        text: data.ranking?.length
-          ? `${data.ranking.length} resorts skiers mention for "${q}"`
-          : `${data.results.length} posts closest in meaning to "${q}"`,
-        error: false,
-      });
+      setStatus({ text: `${data.results.length} posts closest in meaning to "${q}"`, error: false });
     } catch (err) {
       setStatus({ text: `Search didn't work: ${err.message}. Check your connection and try again.`, error: true });
     } finally {
@@ -65,7 +55,7 @@ export default function SearchView({ resorts, initialQuery = '', initialResort =
       const res = await fetch('/api/overview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: q, embedding, ...filters }),
+        body: JSON.stringify({ query: q, embedding }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -83,7 +73,6 @@ export default function SearchView({ resorts, initialQuery = '', initialResort =
           <input id="q" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="What do you want to know about?" />
           <button className="primary" type="submit" disabled={busy}>Search</button>
         </div>
-        <Filters resorts={resorts} value={filters} onChange={setFilters} />
         <div className="examples">
           <span className="muted">Try:</span>
           {EXAMPLES.map((ex) => (
@@ -100,15 +89,13 @@ export default function SearchView({ resorts, initialQuery = '', initialResort =
           {overview.loading && <p className="muted">Gemini is reading what skiers said…</p>}
           {overview.text && <p>{overview.text}</p>}
           {overview.error && <p className="muted small">{overview.error}</p>}
-          <p className="muted small">Written by Gemini from the Reddit quotes below. Check them before relying on it.</p>
+          <p className="muted small">Written by Gemini from what Reddit skiers said. Check the posts below before relying on it.</p>
         </div>
       )}
 
       {results && results.length === 0 && (
-        <p className="empty-note">No sentences match those filters. Try "All resorts" or "Any" sentiment.</p>
+        <p className="empty-note">No posts match that search. Try different words.</p>
       )}
-      {results && results.length > 0 && <ResortRanking ranking={ranking} resortInfo={resortInfo} />}
-
       {results && results.length > 0 && (
         <>
           <h2 className="posts-title">The Reddit posts behind this</h2>

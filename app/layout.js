@@ -10,6 +10,14 @@ import '@fontsource/montserrat/700.css';
 import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 
+// phones: fit the screen, let the page run under the iPhone notch area safely, white browser bar
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#ffffff',
+};
+
 export const metadata = {
   title: 'Ski Resort Sentiment Explorer',
   description: 'What Reddit skiers actually say about 32 US ski resorts, broken out by topic.',

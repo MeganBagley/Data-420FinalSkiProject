@@ -31,6 +31,7 @@ export default function ResortTable({ resorts, scores }) {
         ))}
       </div>
 
+      <p className="swipe-hint" aria-hidden="true">Swipe the table sideways to see every topic →</p>
       <div className="resort-table-wrap">
         <table className="resort-table">
           <thead>
